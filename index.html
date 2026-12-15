@@ -152,6 +152,11 @@ nav a{margin-left:8px}
         </div>
 
         <div>
+          <label>Custom Status</label>
+          <input id="customStatus" placeholder="Enter custom shipment status">
+        </div>
+
+        <div>
           <label>Estimated Delivery</label>
           <input id="shipDelivery" type="date">
         </div>
@@ -327,6 +332,7 @@ $("trackForm").addEventListener("submit", async event => {
       "<p><b>Origin:</b> " + escapeHTML(data.origin) + "</p>" +
       "<p><b>Destination:</b> " + escapeHTML(data.destination) + "</p>" +
       "<p><b>Status:</b> " + escapeHTML(data.status) + "</p>" +
+      "<p><b>Custom Status:</b> " + escapeHTML(data.customStatus || "Not provided") + "</p>" +
       "<p><b>Estimated Delivery:</b> " + escapeHTML(data.estimatedDelivery || "Not available") + "</p>" +
       "<p><b>Freight Cost:</b> $" + escapeHTML(Number(data.freightCost || 0).toFixed(2)) + " USD</p>" +
 
@@ -429,6 +435,7 @@ async function loadShipments() {
       '<p>' + escapeHTML(ship.origin) + ' → ' +
         escapeHTML(ship.destination) + '</p>' +
       '<p>Status: ' + escapeHTML(ship.status) + '</p>' +
+      '<p>Custom Status: ' + escapeHTML(ship.customStatus || "Not provided") + '</p>' +
       '<p>Receiver: ' + escapeHTML(ship.receiver?.fullName || "Not provided") + '</p>' +
       '<p>Package: ' + escapeHTML(ship.package?.content || "Not provided") + '</p>' +
       '<button type="button" data-edit="' + index + '">Edit Shipment</button>' +
@@ -446,6 +453,7 @@ async function loadShipments() {
         $("shipOrigin").value = ship.origin || "";
         $("shipDestination").value = ship.destination || "";
         $("shipStatus").value = ship.status || "Shipment created";
+        $("customStatus").value = ship.customStatus || "";
         $("shipDelivery").value = ship.estimatedDelivery || "";
         $("shipCost").value = ship.freightCost ?? 0;
 
@@ -505,6 +513,7 @@ $("shipmentForm").addEventListener("submit", async event => {
     origin: $("shipOrigin").value.trim(),
     destination: $("shipDestination").value.trim(),
     status,
+    customStatus: $("customStatus").value.trim(),
     estimatedDelivery: $("shipDelivery").value,
     freightCost: Number($("shipCost").value || 0),
 
