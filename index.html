@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuikRoute Express | Global Shipping</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#17243a;background:#f4f7fb}
+header{background:#071b38;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#fff}
+.logo span{color:#f5a623}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{background:linear-gradient(120deg,#071b38,#123d70);color:white;padding:75px 7%;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 15px}
+.hero p{font-size:17px;color:#d7e4f5}
+.track{background:white;color:#17243a;padding:25px;border-radius:12px;max-width:570px;margin:30px auto 0;box-shadow:0 8px 30px #0002}
+.track h2{margin-top:0}
+input{width:100%;padding:15px;border:1px solid #ccd4df;border-radius:6px;font-size:16px;margin:8px 0}
+button{background:#f5a623;color:#071b38;padding:14px 24px;border:0;border-radius:6px;font-weight:bold;font-size:15px;cursor:pointer}
+button:hover{opacity:.9}
+.track button{width:100%}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:30px;margin-bottom:30px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.service{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 15px #0001}
+.service .symbol{font-size:35px}
+.service h3{color:#123d70}
+.result{display:none;text-align:left;background:#f4f7fb;padding:18px;border-radius:8px;margin-top:15px}
+.status{color:#167b49;font-weight:bold}
+footer{background:#071b38;color:#d7e4f5;padding:35px;text-align:center}
+.small{font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">QUIKROUTE <span>EXPRESS</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#tracking">Track Shipment</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Moving Your World Forward</h1>
+<p>Reliable international shipping and logistics solutions.</p>
+<div class="track" id="tracking">
+<h2>Track Your Shipment</h2>
+<p>Enter your tracking number below.</p>
+<input id="trackingNumber" placeholder="Enter tracking number">
+<button onclick="trackShipment()">TRACK SHIPMENT</button>
+<div class="result" id="result"></div>
+</div>
+</div>
+
+<section id="services">
+<h2 class="section-title">Our Shipping Services</h2>
+<div class="services">
+<div class="service">
+<div class="symbol">✈️</div>
+<h3>Air Freight</h3>
+<p>Fast and dependable air cargo delivery worldwide.</p>
+</div>
+<div class="service">
+<div class="symbol">🚢</div>
+<h3>Sea Freight</h3>
+<p>Affordable shipping solutions for large cargo.</p>
+</div>
+<div class="service">
+<div class="symbol">🚚</div>
+<h3>Road Freight</h3>
+<p>Reliable ground transportation and delivery.</p>
+</div>
+<div class="service">
+<div class="symbol">📦</div>
+<h3>Express Delivery</h3>
+<p>Efficient parcel handling and delivery services.</p>
+</div>
+</div>
+</section>
+
+<section style="background:white;text-align:center">
+<h2 class="section-title">Why Choose QuikRoute Express?</h2>
+<p>Professional logistics. Reliable communication. Shipment visibility.</p>
+</section>
+
+<footer>
+<h3>QUIKROUTE EXPRESS</h3>
+<p>Your trusted shipping and logistics partner.</p>
+<p>Global Shipping | Air Freight | Sea Freight | Road Freight</p>
+<p class="small">© 2026 QuikRoute Express. All rights reserved.</p>
+</footer>
+
+<script>
+const API_URL="https://quikroute-api.xpresss.workers.dev";
+
+async function trackShipment(){
+ const number=document.getElementById("trackingNumber").value.trim();
+ const result=document.getElementById("result");
+
+ if(!number){
+  alert("Please enter your tracking number.");
+  return;
+ }
+
+ result.style.display="block";
+ result.innerHTML="Checking shipment...";
+
+ try{
+  const response=await fetch(
+   API_URL+"/api/track/"+encodeURIComponent(number)
+  );
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"Shipment not found.");
+  }
+
+  const shipment=data.shipment||data;
+  result.innerHTML=`
+   <h3>Shipment Details</h3>
+   <p><b>Tracking:</b> ${safe(shipment.trackingNumber||number)}</p>
+   <p><b>Status:</b> <span class="status">${safe(shipment.status||"Processing")}</span></p>
+   <p><b>Origin:</b> ${safe(shipment.origin||"Not available")}</p>
+   <p><b>Destination:</b> ${safe(shipment.destination||"Not available")}</p>
+   <p><b>Delivery:</b> ${safe(shipment.estimatedDelivery||"Pending")}</p>
+  `;
+ }catch(error){
+  result.textContent=error.message==="Failed to fetch"
+   ?"Unable to connect. Please try again later."
+   :error.message;
+ }
+}
+
+function safe(value){
+ const div=document.createElement("div");
+ div.textContent=String(value??"");
+ return div.innerHTML;
+}
+</script>
+</body>
+</html>
