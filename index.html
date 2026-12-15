@@ -7,138 +7,386 @@
 <title>QuikRoute Express | Global Shipping</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#17243a;background:#f4f7fb}
-header{background:#071b38;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:bold;color:#fff}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17243a}
+header{background:#102746;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}
 .logo span{color:#f5a623}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{background:linear-gradient(120deg,#071b38,#123d70);color:white;padding:75px 7%;text-align:center}
-.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 15px}
-.hero p{font-size:17px;color:#d7e4f5}
-.track{background:white;color:#17243a;padding:25px;border-radius:12px;max-width:570px;margin:30px auto 0;box-shadow:0 8px 30px #0002}
-.track h2{margin-top:0}
-input{width:100%;padding:15px;border:1px solid #ccd4df;border-radius:6px;font-size:16px;margin:8px 0}
-button{background:#f5a623;color:#071b38;padding:14px 24px;border:0;border-radius:6px;font-weight:bold;font-size:15px;cursor:pointer}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102746,#17609a);color:white;padding:75px 7%;text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6}
+.panel{background:white;max-width:760px;margin: -30px auto 40px;padding:30px;border-radius:12px;box-shadow:0 8px 30px #14274618}
+h2{margin-top:0;color:#102746}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+button{background:#f0a323;color:#17243a;border:0;padding:13px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
 button:hover{opacity:.9}
-.track button{width:100%}
-section{padding:55px 7%}
-.section-title{text-align:center;font-size:30px;margin-bottom:30px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.service{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 15px #0001}
-.service .symbol{font-size:35px}
-.service h3{color:#123d70}
-.result{display:none;text-align:left;background:#f4f7fb;padding:18px;border-radius:8px;margin-top:15px}
-.status{color:#167b49;font-weight:bold}
-footer{background:#071b38;color:#d7e4f5;padding:35px;text-align:center}
-.small{font-size:13px;color:#64748b}
+.result{margin-top:20px;padding:18px;background:#f1f5fa;border-radius:8px;line-height:1.7;overflow-wrap:anywhere}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;padding:20px 7% 55px}
+.service{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 15px #1427460c}
+.service h3{color:#17609a}
+footer{background:#102746;color:white;text-align:center;padding:25px}
+footer a{color:#f5a623}
+.hidden{display:none!important}
+.admin{max-width:1000px;margin:35px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 5px 25px #14274612}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.admin button{margin:5px 5px 5px 0}
+.secondary{background:#e7edf5}
+.danger{background:#f6dada}
+.shipment{padding:15px;border:1px solid #dce3ec;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}
+.small{font-size:13px;color:#596779}
+.error{color:#b42318}
+.success{color:#167344}
+@media(max-width:600px){.hero h1{font-size:29px}.panel{margin:20px 12px;padding:20px}header{padding:18px}nav a{margin-left:8px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">QUIKROUTE <span>EXPRESS</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#tracking">Track Shipment</a>
-</nav>
+  <div class="logo">QuikRoute <span>Express</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tracking">Track Shipment</a>
+    <a href="#services">Services</a>
+  </nav>
 </header>
 
-<div class="hero" id="home">
-<h1>Moving Your World Forward</h1>
-<p>Reliable international shipping and logistics solutions.</p>
-<div class="track" id="tracking">
-<h2>Track Your Shipment</h2>
-<p>Enter your tracking number below.</p>
-<input id="trackingNumber" placeholder="Enter tracking number">
-<button onclick="trackShipment()">TRACK SHIPMENT</button>
-<div class="result" id="result"></div>
-</div>
-</div>
+<main id="publicPage">
+  <section class="hero" id="home">
+    <h1>Shipping Made Simple</h1>
+    <p>Reliable global freight and delivery solutions.<br>
+    Move your shipments with confidence.</p>
+  </section>
 
-<section id="services">
-<h2 class="section-title">Our Shipping Services</h2>
-<div class="services">
-<div class="service">
-<div class="symbol">✈️</div>
-<h3>Air Freight</h3>
-<p>Fast and dependable air cargo delivery worldwide.</p>
-</div>
-<div class="service">
-<div class="symbol">🚢</div>
-<h3>Sea Freight</h3>
-<p>Affordable shipping solutions for large cargo.</p>
-</div>
-<div class="service">
-<div class="symbol">🚚</div>
-<h3>Road Freight</h3>
-<p>Reliable ground transportation and delivery.</p>
-</div>
-<div class="service">
-<div class="symbol">📦</div>
-<h3>Express Delivery</h3>
-<p>Efficient parcel handling and delivery services.</p>
-</div>
-</div>
-</section>
+  <section class="panel" id="tracking">
+    <h2>Track Your Shipment</h2>
+    <p>Enter your tracking number to view your shipment progress.</p>
+    <form id="trackForm">
+      <input id="trackingInput" placeholder="Enter tracking number" required>
+      <button type="submit">Track Shipment</button>
+    </form>
+    <div id="trackingResult" aria-live="polite"></div>
+  </section>
 
-<section style="background:white;text-align:center">
-<h2 class="section-title">Why Choose QuikRoute Express?</h2>
-<p>Professional logistics. Reliable communication. Shipment visibility.</p>
+  <section class="services" id="services">
+    <div class="service">
+      <h3>Air Freight</h3>
+      <p>Fast and dependable international air cargo solutions.</p>
+    </div>
+    <div class="service">
+      <h3>Sea Freight</h3>
+      <p>Cost-effective shipping for large and international cargo.</p>
+    </div>
+    <div class="service">
+      <h3>Road Freight</h3>
+      <p>Reliable ground transportation and delivery services.</p>
+    </div>
+  </section>
+</main>
+
+<section id="adminPage" class="admin hidden">
+  <div id="loginPanel">
+    <h2>Administrator Login</h2>
+    <p class="small">Authorized personnel only.</p>
+    <form id="loginForm">
+      <label>Admin password</label>
+      <input id="adminPassword" type="password" required autocomplete="current-password">
+      <button type="submit">Log In</button>
+    </form>
+    <p id="loginMessage" aria-live="polite"></p>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <h2>QuikRoute Express Dashboard</h2>
+    <p>Manage shipments and tracking information.</p>
+    <button type="button" id="refreshButton" class="secondary">Refresh Shipments</button>
+    <button type="button" id="logoutButton" class="danger">Log Out</button>
+
+    <hr>
+    <h3>Create or Update Shipment</h3>
+    <form id="shipmentForm">
+      <div class="admin-grid">
+        <div>
+          <label>Tracking number</label>
+          <input id="shipNumber" required>
+        </div>
+        <div>
+          <label>Origin</label>
+          <input id="shipOrigin" required>
+        </div>
+        <div>
+          <label>Destination</label>
+          <input id="shipDestination" required>
+        </div>
+        <div>
+          <label>Shipment status</label>
+          <select id="shipStatus">
+            <option>Shipment created</option>
+            <option>Shipment picked up</option>
+            <option>In transit</option>
+            <option>Arrived at facility</option>
+            <option>Customs clearance</option>
+            <option>Out for delivery</option>
+            <option>Delivered</option>
+            <option>On hold</option>
+          </select>
+        </div>
+        <div>
+          <label>Estimated delivery</label>
+          <input id="shipDelivery" type="date">
+        </div>
+        <div>
+          <label>Freight cost (USD)</label>
+          <input id="shipCost" type="number" min="0" step="0.01" value="0">
+        </div>
+      </div>
+      <button type="submit">Save Shipment</button>
+      <button type="button" id="clearButton" class="secondary">Clear Form</button>
+    </form>
+    <p id="saveMessage" aria-live="polite"></p>
+
+    <hr>
+    <h3>Shipment Records</h3>
+    <div id="shipmentList">Loading shipments...</div>
+  </div>
 </section>
 
 <footer>
-<h3>QUIKROUTE EXPRESS</h3>
-<p>Your trusted shipping and logistics partner.</p>
-<p>Global Shipping | Air Freight | Sea Freight | Road Freight</p>
-<p class="small">© 2026 QuikRoute Express. All rights reserved.</p>
+  <p>QuikRoute Express | Global Shipping Solutions</p>
+  <a href="#admin" id="adminLink">Administrator</a>
 </footer>
 
 <script>
-const API_URL="https://quikroute-api.xpresss.workers.dev";
+const API = "https://quikroute-api.xpresss.workers.dev";
+let adminToken = sessionStorage.getItem("quikroute_admin_token") || "";
+let editingHistory = [];
 
-async function trackShipment(){
- const number=document.getElementById("trackingNumber").value.trim();
- const result=document.getElementById("result");
+const $ = id => document.getElementById(id);
 
- if(!number){
-  alert("Please enter your tracking number.");
-  return;
- }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
 
- result.style.display="block";
- result.innerHTML="Checking shipment...";
+function showAdmin() {
+  $("publicPage").classList.add("hidden");
+  $("adminPage").classList.remove("hidden");
+  if (adminToken) {
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    loadShipments();
+  } else {
+    $("loginPanel").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+  }
+}
 
- try{
-  const response=await fetch(
-   API_URL+"/api/track/"+encodeURIComponent(number)
-  );
-  const data=await response.json();
+function showPublic() {
+  $("adminPage").classList.add("hidden");
+  $("publicPage").classList.remove("hidden");
+}
 
-  if(!response.ok){
-   throw new Error(data.error||"Shipment not found.");
+function updatePage() {
+  if (location.hash === "#admin") showAdmin();
+  else showPublic();
+}
+
+window.addEventListener("hashchange", updatePage);
+updatePage();
+
+// PUBLIC TRACKING
+$("trackForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const number = $("trackingInput").value.trim();
+  const result = $("trackingResult");
+  result.textContent = "Searching for your shipment...";
+
+  try {
+    const response = await fetch(
+      API + "/api/track/" + encodeURIComponent(number)
+    );
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Tracking failed.");
+
+    let historyHTML = "";
+    if (Array.isArray(data.history) && data.history.length) {
+      historyHTML = "<h3>Shipment History</h3><ul>" +
+        data.history.map(item => {
+          if (typeof item === "string") {
+            return "<li>" + escapeHTML(item) + "</li>";
+          }
+          return "<li>" +
+            escapeHTML(item.status || item.description || "Update") +
+            (item.date ? " — " + escapeHTML(item.date) : "") +
+            "</li>";
+        }).join("") + "</ul>";
+    }
+
+    result.innerHTML =
+      "<h3>Shipment Details</h3>" +
+      "<p><b>Tracking number:</b> " + escapeHTML(data.trackingNumber) + "</p>" +
+      "<p><b>Origin:</b> " + escapeHTML(data.origin) + "</p>" +
+      "<p><b>Destination:</b> " + escapeHTML(data.destination) + "</p>" +
+      "<p><b>Status:</b> " + escapeHTML(data.status) + "</p>" +
+      "<p><b>Estimated delivery:</b> " + escapeHTML(data.estimatedDelivery || "Not available") + "</p>" +
+      "<p><b>Freight cost:</b> $" + escapeHTML(Number(data.freightCost || 0).toFixed(2)) + " USD</p>" +
+      historyHTML;
+  } catch (error) {
+    result.innerHTML = '<p class="error">' + escapeHTML(error.message) + '</p>';
+  }
+});
+
+// ADMIN LOGIN
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("loginMessage").textContent = "Signing in...";
+
+  try {
+    const response = await fetch(API + "/api/admin/login", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({password:$("adminPassword").value})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Login failed.");
+
+    adminToken = data.token;
+    sessionStorage.setItem("quikroute_admin_token", adminToken);
+    $("adminPassword").value = "";
+    showAdmin();
+  } catch (error) {
+    $("loginMessage").textContent = error.message;
+  }
+});
+
+async function adminFetch(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    headers: {
+      "Content-Type":"application/json",
+      "Authorization":"Bearer " + adminToken,
+      ...(options.headers || {})
+    }
+  });
+
+  const data = await response.json();
+  if (response.status === 401) {
+    adminToken = "";
+    sessionStorage.removeItem("quikroute_admin_token");
+    showAdmin();
+    throw new Error("Your login has expired. Please log in again.");
+  }
+  if (!response.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+
+// LOAD SHIPMENTS
+async function loadShipments() {
+  $("shipmentList").textContent = "Loading shipments...";
+
+  try {
+    const shipments = await adminFetch("/api/admin/shipments");
+    if (!shipments.length) {
+      $("shipmentList").textContent = "No shipments created yet.";
+      return;
+    }
+
+    $("shipmentList").innerHTML = shipments.map((ship, index) =>
+      '<div class="shipment">' +
+      '<b>' + escapeHTML(ship.trackingNumber) + '</b>' +
+      '<p>' + escapeHTML(ship.origin) + ' → ' + escapeHTML(ship.destination) + '</p>' +
+      '<p>Status: ' + escapeHTML(ship.status) + '</p>' +
+      '<button type="button" data-edit="' + index + '">Edit Shipment</button>' +
+      '</div>'
+    ).join("");
+
+    $("shipmentList").querySelectorAll("[data-edit]").forEach(button => {
+      button.addEventListener("click", () => {
+        const ship = shipments[Number(button.dataset.edit)];
+        $("shipNumber").value = ship.trackingNumber || "";
+        $("shipOrigin").value = ship.origin || "";
+        $("shipDestination").value = ship.destination || "";
+        $("shipStatus").value = ship.status || "Shipment created";
+        $("shipDelivery").value = ship.estimatedDelivery || "";
+        $("shipCost").value = ship.freightCost || 0;
+        editingHistory = Array.isArray(ship.history) ? ship.history : [];
+        $("saveMessage").textContent = "Editing " + ship.trackingNumber;
+        $("shipmentForm").scrollIntoView({behavior:"smooth"});
+      });
+    });
+  } catch (error) {
+    $("shipmentList").textContent = error.message;
+  }
+}
+
+// CREATE OR UPDATE SHIPMENT
+$("shipmentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("saveMessage").textContent = "Saving shipment...";
+
+  const status = $("shipStatus").value;
+  const previousStatus = editingHistory.length
+    ? (typeof editingHistory[editingHistory.length - 1] === "string"
+      ? editingHistory[editingHistory.length - 1]
+      : editingHistory[editingHistory.length - 1].status)
+    : "";
+
+  const history = [...editingHistory];
+  if (status !== previousStatus) {
+    history.push({
+      status,
+      date: new Date().toISOString()
+    });
   }
 
-  const shipment=data.shipment||data;
-  result.innerHTML=`
-   <h3>Shipment Details</h3>
-   <p><b>Tracking:</b> ${safe(shipment.trackingNumber||number)}</p>
-   <p><b>Status:</b> <span class="status">${safe(shipment.status||"Processing")}</span></p>
-   <p><b>Origin:</b> ${safe(shipment.origin||"Not available")}</p>
-   <p><b>Destination:</b> ${safe(shipment.destination||"Not available")}</p>
-   <p><b>Delivery:</b> ${safe(shipment.estimatedDelivery||"Pending")}</p>
-  `;
- }catch(error){
-  result.textContent=error.message==="Failed to fetch"
-   ?"Unable to connect. Please try again later."
-   :error.message;
- }
-}
+  const shipment = {
+    trackingNumber: $("shipNumber").value.trim(),
+    origin: $("shipOrigin").value.trim(),
+    destination: $("shipDestination").value.trim(),
+    status,
+    estimatedDelivery: $("shipDelivery").value,
+    freightCost: Number($("shipCost").value || 0),
+    history
+  };
 
-function safe(value){
- const div=document.createElement("div");
- div.textContent=String(value??"");
- return div.innerHTML;
-}
+  try {
+    await adminFetch("/api/admin/shipments", {
+      method:"POST",
+      body:JSON.stringify(shipment)
+    });
+    $("saveMessage").textContent = "Shipment saved successfully.";
+    $("saveMessage").className = "success";
+    $("shipmentForm").reset();
+    $("shipCost").value = 0;
+    editingHistory = [];
+    loadShipments();
+  } catch (error) {
+    $("saveMessage").textContent = error.message;
+    $("saveMessage").className = "error";
+  }
+});
+
+$("refreshButton").addEventListener("click", loadShipments);
+
+$("clearButton").addEventListener("click", () => {
+  $("shipmentForm").reset();
+  $("shipCost").value = 0;
+  editingHistory = [];
+  $("saveMessage").textContent = "";
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  try {
+    await adminFetch("/api/admin/logout", {method:"POST"});
+  } catch (error) {
+    // Clear the local session even if the server session has expired.
+  }
+  adminToken = "";
+  sessionStorage.removeItem("quikroute_admin_token");
+  location.hash = "#admin";
+  showAdmin();
+});
 </script>
 </body>
 </html>
