@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuikRoute Express | Global Shipping</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17243a}
@@ -15,9 +16,10 @@ nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
 .hero{background:linear-gradient(120deg,#102746,#17609a);color:white;padding:75px 7%;text-align:center}
 .hero h1{font-size:38px;margin:0 0 15px}
 .hero p{font-size:17px;line-height:1.6}
-.panel{background:white;max-width:760px;margin: -30px auto 40px;padding:30px;border-radius:12px;box-shadow:0 8px 30px #14274618}
+.panel{background:white;max-width:760px;margin:-30px auto 40px;padding:30px;border-radius:12px;box-shadow:0 8px 30px #14274618}
 h2{margin-top:0;color:#102746}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccd4df;border-radius:6px;font-size:15px;font-family:Arial}
+textarea{min-height:85px;resize:vertical}
 button{background:#f0a323;color:#17243a;border:0;padding:13px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
 button:hover{opacity:.9}
 .result{margin-top:20px;padding:18px;background:#f1f5fa;border-radius:8px;line-height:1.7;overflow-wrap:anywhere}
@@ -36,9 +38,17 @@ footer a{color:#f5a623}
 .small{font-size:13px;color:#596779}
 .error{color:#b42318}
 .success{color:#167344}
-@media(max-width:600px){.hero h1{font-size:29px}.panel{margin:20px 12px;padding:20px}header{padding:18px}nav a{margin-left:8px}}
+.section-label{grid-column:1/-1;color:#17609a;margin:12px 0 0;border-bottom:1px solid #dce3ec;padding-bottom:8px}
+@media(max-width:600px){
+.hero h1{font-size:29px}
+.panel{margin:20px 12px;padding:20px}
+header{padding:18px}
+nav a{margin-left:8px}
+.admin{margin:15px 10px;padding:18px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -84,6 +94,7 @@ footer a{color:#f5a623}
 </main>
 
 <section id="adminPage" class="admin hidden">
+
   <div id="loginPanel">
     <h2>Administrator Login</h2>
     <p class="small">Authorized personnel only.</p>
@@ -98,27 +109,36 @@ footer a{color:#f5a623}
   <div id="dashboard" class="hidden">
     <h2>QuikRoute Express Dashboard</h2>
     <p>Manage shipments and tracking information.</p>
+
     <button type="button" id="refreshButton" class="secondary">Refresh Shipments</button>
     <button type="button" id="logoutButton" class="danger">Log Out</button>
 
     <hr>
+
     <h3>Create or Update Shipment</h3>
+
     <form id="shipmentForm">
       <div class="admin-grid">
+
+        <h4 class="section-label">Shipment Information</h4>
+
         <div>
-          <label>Tracking number</label>
+          <label>Tracking Number</label>
           <input id="shipNumber" required>
         </div>
+
         <div>
           <label>Origin</label>
           <input id="shipOrigin" required>
         </div>
+
         <div>
           <label>Destination</label>
           <input id="shipDestination" required>
         </div>
+
         <div>
-          <label>Shipment status</label>
+          <label>Shipment Status</label>
           <select id="shipStatus">
             <option>Shipment created</option>
             <option>Shipment picked up</option>
@@ -130,18 +150,78 @@ footer a{color:#f5a623}
             <option>On hold</option>
           </select>
         </div>
+
         <div>
-          <label>Estimated delivery</label>
+          <label>Estimated Delivery</label>
           <input id="shipDelivery" type="date">
         </div>
+
         <div>
-          <label>Freight cost (USD)</label>
+          <label>Freight Cost (USD)</label>
           <input id="shipCost" type="number" min="0" step="0.01" value="0">
         </div>
+
+        <h4 class="section-label">Receiver Information</h4>
+
+        <div>
+          <label>Receiver Full Name</label>
+          <input id="receiverName" placeholder="Receiver's full name">
+        </div>
+
+        <div>
+          <label>Receiver Home Address</label>
+          <textarea id="receiverAddress" placeholder="Full delivery address"></textarea>
+        </div>
+
+        <h4 class="section-label">Package Information</h4>
+
+        <div>
+          <label>Package Content</label>
+          <input id="packageContent" placeholder="What is inside the package?">
+        </div>
+
+        <div>
+          <label>Package Weight (kg or lbs)</label>
+          <input id="packageWeight" placeholder="Example: 5 kg">
+        </div>
+
+        <div>
+          <label>Package Length</label>
+          <input id="packageLength" placeholder="Example: 30 cm">
+        </div>
+
+        <div>
+          <label>Package Width</label>
+          <input id="packageWidth" placeholder="Example: 20 cm">
+        </div>
+
+        <div>
+          <label>Package Height</label>
+          <input id="packageHeight" placeholder="Example: 15 cm">
+        </div>
+
+        <div>
+          <label>Package Quantity</label>
+          <input id="packageQuantity" type="number" min="1" value="1">
+        </div>
+
+        <div>
+          <label>Package Type</label>
+          <select id="packageType">
+            <option value="">Select package type</option>
+            <option>Box</option>
+            <option>Envelope</option>
+            <option>Parcel</option>
+            <option>Pallet</option>
+          </select>
+        </div>
+
       </div>
+
       <button type="submit">Save Shipment</button>
       <button type="button" id="clearButton" class="secondary">Clear Form</button>
     </form>
+
     <p id="saveMessage" aria-live="polite"></p>
 
     <hr>
@@ -164,13 +244,18 @@ const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[char]);
 }
 
 function showAdmin() {
   $("publicPage").classList.add("hidden");
   $("adminPage").classList.remove("hidden");
+
   if (adminToken) {
     $("loginPanel").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
@@ -197,43 +282,73 @@ updatePage();
 // PUBLIC TRACKING
 $("trackForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   const number = $("trackingInput").value.trim();
   const result = $("trackingResult");
+
   result.textContent = "Searching for your shipment...";
 
   try {
     const response = await fetch(
       API + "/api/track/" + encodeURIComponent(number)
     );
+
     const data = await response.json();
 
-    if (!response.ok) throw new Error(data.error || "Tracking failed.");
+    if (!response.ok) {
+      throw new Error(data.error || "Tracking failed.");
+    }
 
     let historyHTML = "";
+
     if (Array.isArray(data.history) && data.history.length) {
-      historyHTML = "<h3>Shipment History</h3><ul>" +
+      historyHTML =
+        "<h3>Shipment History</h3><ul>" +
         data.history.map(item => {
           if (typeof item === "string") {
             return "<li>" + escapeHTML(item) + "</li>";
           }
+
           return "<li>" +
             escapeHTML(item.status || item.description || "Update") +
             (item.date ? " — " + escapeHTML(item.date) : "") +
             "</li>";
-        }).join("") + "</ul>";
+        }).join("") +
+        "</ul>";
     }
 
+    const receiver = data.receiver || {};
+    const pack = data.package || {};
+
     result.innerHTML =
+      '<div class="result">' +
       "<h3>Shipment Details</h3>" +
-      "<p><b>Tracking number:</b> " + escapeHTML(data.trackingNumber) + "</p>" +
+      "<p><b>Tracking Number:</b> " + escapeHTML(data.trackingNumber) + "</p>" +
       "<p><b>Origin:</b> " + escapeHTML(data.origin) + "</p>" +
       "<p><b>Destination:</b> " + escapeHTML(data.destination) + "</p>" +
       "<p><b>Status:</b> " + escapeHTML(data.status) + "</p>" +
-      "<p><b>Estimated delivery:</b> " + escapeHTML(data.estimatedDelivery || "Not available") + "</p>" +
-      "<p><b>Freight cost:</b> $" + escapeHTML(Number(data.freightCost || 0).toFixed(2)) + " USD</p>" +
-      historyHTML;
+      "<p><b>Estimated Delivery:</b> " + escapeHTML(data.estimatedDelivery || "Not available") + "</p>" +
+      "<p><b>Freight Cost:</b> $" + escapeHTML(Number(data.freightCost || 0).toFixed(2)) + " USD</p>" +
+
+      "<h3>Receiver Information</h3>" +
+      "<p><b>Receiver Name:</b> " + escapeHTML(receiver.fullName || "Not provided") + "</p>" +
+
+      "<h3>Package Information</h3>" +
+      "<p><b>Content:</b> " + escapeHTML(pack.content || "Not provided") + "</p>" +
+      "<p><b>Weight:</b> " + escapeHTML(pack.weight || "Not provided") + "</p>" +
+      "<p><b>Dimensions:</b> " +
+        escapeHTML(pack.length || "—") + " × " +
+        escapeHTML(pack.width || "—") + " × " +
+        escapeHTML(pack.height || "—") + "</p>" +
+      "<p><b>Quantity:</b> " + escapeHTML(pack.quantity ?? "Not provided") + "</p>" +
+      "<p><b>Package Type:</b> " + escapeHTML(pack.type || "Not provided") + "</p>" +
+
+      historyHTML +
+      "</div>";
+
   } catch (error) {
-    result.innerHTML = '<p class="error">' + escapeHTML(error.message) + '</p>';
+    result.innerHTML =
+      '<p class="error">' + escapeHTML(error.message) + '</p>';
   }
 });
 
@@ -246,15 +361,25 @@ $("loginForm").addEventListener("submit", async event => {
     const response = await fetch(API + "/api/admin/login", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({password:$("adminPassword").value})
+      body: JSON.stringify({
+        password: $("adminPassword").value
+      })
     });
+
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Login failed.");
+
+    if (!response.ok) {
+      throw new Error(data.error || "Login failed.");
+    }
 
     adminToken = data.token;
     sessionStorage.setItem("quikroute_admin_token", adminToken);
+
     $("adminPassword").value = "";
+    $("loginMessage").textContent = "";
+
     showAdmin();
+
   } catch (error) {
     $("loginMessage").textContent = error.message;
   }
@@ -271,13 +396,18 @@ async function adminFetch(path, options = {}) {
   });
 
   const data = await response.json();
+
   if (response.status === 401) {
     adminToken = "";
     sessionStorage.removeItem("quikroute_admin_token");
     showAdmin();
     throw new Error("Your login has expired. Please log in again.");
   }
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed.");
+  }
+
   return data;
 }
 
@@ -287,6 +417,7 @@ async function loadShipments() {
 
   try {
     const shipments = await adminFetch("/api/admin/shipments");
+
     if (!shipments.length) {
       $("shipmentList").textContent = "No shipments created yet.";
       return;
@@ -295,8 +426,11 @@ async function loadShipments() {
     $("shipmentList").innerHTML = shipments.map((ship, index) =>
       '<div class="shipment">' +
       '<b>' + escapeHTML(ship.trackingNumber) + '</b>' +
-      '<p>' + escapeHTML(ship.origin) + ' → ' + escapeHTML(ship.destination) + '</p>' +
+      '<p>' + escapeHTML(ship.origin) + ' → ' +
+        escapeHTML(ship.destination) + '</p>' +
       '<p>Status: ' + escapeHTML(ship.status) + '</p>' +
+      '<p>Receiver: ' + escapeHTML(ship.receiver?.fullName || "Not provided") + '</p>' +
+      '<p>Package: ' + escapeHTML(ship.package?.content || "Not provided") + '</p>' +
       '<button type="button" data-edit="' + index + '">Edit Shipment</button>' +
       '</div>'
     ).join("");
@@ -304,17 +438,37 @@ async function loadShipments() {
     $("shipmentList").querySelectorAll("[data-edit]").forEach(button => {
       button.addEventListener("click", () => {
         const ship = shipments[Number(button.dataset.edit)];
+
+        const receiver = ship.receiver || {};
+        const pack = ship.package || {};
+
         $("shipNumber").value = ship.trackingNumber || "";
         $("shipOrigin").value = ship.origin || "";
         $("shipDestination").value = ship.destination || "";
         $("shipStatus").value = ship.status || "Shipment created";
         $("shipDelivery").value = ship.estimatedDelivery || "";
-        $("shipCost").value = ship.freightCost || 0;
+        $("shipCost").value = ship.freightCost ?? 0;
+
+        $("receiverName").value = receiver.fullName || "";
+        $("receiverAddress").value = receiver.homeAddress || "";
+
+        $("packageContent").value = pack.content || "";
+        $("packageWeight").value = pack.weight || "";
+        $("packageLength").value = pack.length || "";
+        $("packageWidth").value = pack.width || "";
+        $("packageHeight").value = pack.height || "";
+        $("packageQuantity").value = pack.quantity ?? 1;
+        $("packageType").value = pack.type || "";
+
         editingHistory = Array.isArray(ship.history) ? ship.history : [];
+
         $("saveMessage").textContent = "Editing " + ship.trackingNumber;
+        $("saveMessage").className = "";
+
         $("shipmentForm").scrollIntoView({behavior:"smooth"});
       });
     });
+
   } catch (error) {
     $("shipmentList").textContent = error.message;
   }
@@ -323,16 +477,22 @@ async function loadShipments() {
 // CREATE OR UPDATE SHIPMENT
 $("shipmentForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   $("saveMessage").textContent = "Saving shipment...";
+  $("saveMessage").className = "";
 
   const status = $("shipStatus").value;
+
   const previousStatus = editingHistory.length
-    ? (typeof editingHistory[editingHistory.length - 1] === "string"
-      ? editingHistory[editingHistory.length - 1]
-      : editingHistory[editingHistory.length - 1].status)
+    ? (
+        typeof editingHistory[editingHistory.length - 1] === "string"
+          ? editingHistory[editingHistory.length - 1]
+          : editingHistory[editingHistory.length - 1].status
+      )
     : "";
 
   const history = [...editingHistory];
+
   if (status !== previousStatus) {
     history.push({
       status,
@@ -347,46 +507,76 @@ $("shipmentForm").addEventListener("submit", async event => {
     status,
     estimatedDelivery: $("shipDelivery").value,
     freightCost: Number($("shipCost").value || 0),
+
+    receiver: {
+      fullName: $("receiverName").value.trim(),
+      homeAddress: $("receiverAddress").value.trim()
+    },
+
+    package: {
+      content: $("packageContent").value.trim(),
+      weight: $("packageWeight").value.trim(),
+      length: $("packageLength").value.trim(),
+      width: $("packageWidth").value.trim(),
+      height: $("packageHeight").value.trim(),
+      quantity: Number($("packageQuantity").value || 1),
+      type: $("packageType").value
+    },
+
     history
   };
 
   try {
     await adminFetch("/api/admin/shipments", {
-      method:"POST",
-      body:JSON.stringify(shipment)
+      method: "POST",
+      body: JSON.stringify(shipment)
     });
+
     $("saveMessage").textContent = "Shipment saved successfully.";
     $("saveMessage").className = "success";
+
     $("shipmentForm").reset();
     $("shipCost").value = 0;
+    $("packageQuantity").value = 1;
+
     editingHistory = [];
-    loadShipments();
+
+    await loadShipments();
+
   } catch (error) {
     $("saveMessage").textContent = error.message;
     $("saveMessage").className = "error";
   }
 });
 
+// REFRESH SHIPMENTS
 $("refreshButton").addEventListener("click", loadShipments);
 
+// CLEAR FORM
 $("clearButton").addEventListener("click", () => {
   $("shipmentForm").reset();
   $("shipCost").value = 0;
+  $("packageQuantity").value = 1;
   editingHistory = [];
   $("saveMessage").textContent = "";
+  $("saveMessage").className = "";
 });
 
+// LOG OUT
 $("logoutButton").addEventListener("click", async () => {
   try {
     await adminFetch("/api/admin/logout", {method:"POST"});
   } catch (error) {
-    // Clear the local session even if the server session has expired.
+    // Clear the local session if it has expired.
   }
+
   adminToken = "";
   sessionStorage.removeItem("quikroute_admin_token");
+
   location.hash = "#admin";
   showAdmin();
 });
 </script>
+
 </body>
 </html>
